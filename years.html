@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Year of Birth</title>
+    <style>
+        body {
+            background-color: rgb(161, 253, 253);
+            text-align: center;
+        }
+        h1 {
+         color:rgb(226, 120, 120);
+         font-size: 100;
+        }
+        label {
+            color:rgb(7, 7, 7);
+        }
+        button {
+         color:rgb(238, 195, 203);
+         font-size: larger;
+         border-radius: 15px;
+         background-color: black;
+        }
+    </style>
+  </head>
+  <body>
+    <div id="container">
+      <h1>Know the year you were born</h1>
+      <label>Write your age</label>
+      <input type="text" id="age">
+      <button id="btn" onclick="calculate()">ACCEPT</button>
+      <div id="message"></div>
+    </div>
+    <script>
+        function calculate(){
+            const age=Number(document.getElementById("age").value);
+            const year=2025-age;
+            alert("You were born in:"+year);
+        }
+    </script>
+  </body>
+</html>

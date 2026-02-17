@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Thermometer</title>
+        <style>
+            body {
+                background-color: rgb(255, 231, 94);
+                text-align: center;
+                font-size: 32px;
+                font-family: Arial, sans-serif;
+            }
+            h1 {
+                color:black;
+                font-size: 60px;
+            }
+            p {
+                color:red;
+            }
+            button {
+                font-size: 30px;
+                margin: 15px;
+                padding: 10px 20px;
+                background-color: aqua;
+                border: 15px;
+                border-radius: 15px;
+                cursor: pointer;
+            }
+            button:hover {
+                background-color: rgb(12, 12, 12);
+            }
+
+        </style>
+    
+    </head>
+    <body>
+        <div id="container">
+            <h1>Convert from celcius</h1>
+            <label>Enter temperature in celcius</label>
+            <input type="text" id="celcius"><br/>
+            <label>Equivalent into fahrenhiet is</label>
+            <p id="result"></p>
+            <button onclick="convert()">Convert</button>
+        </div>
+         <script>
+            function convert(){
+                const C = document.getElementById("celcius").value;
+                const F = (C*9/5)+32;
+                document.getElementById("result").innerHTML = F;
+            }
+         </script>
+    </body>
+</html>

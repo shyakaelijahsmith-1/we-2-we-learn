@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>MTN APPLICATION</title>
+    </head>
+    <body>
+        <h1>KUREBA KONTI YAWE</h1>
+        <p></p>
+        shyiramo nimero ya konti yawe:
+        <input type="text" id="nimero ya konti yawe">
+        <p></p>
+        umubare banga wawe:
+        <input type="text" id="umubare banga">
+        <p></p>
+        <button onclick="check()">Genzura</button>
+        <p id="result">
+        </p>
+        <script>
+            function check(){
+                const n=Number(document.getElementById("nimero").value);
+                const u=Number(document.getElementById("umubare banga").value);
+                if((n=66666)&&(u=12345)){
+                    document.getElementById("result").innerHTML="Mufite Konti";
+
+                }else if((n<1100110011)&&(u>20000)){
+                    document.getElementById("result").innerHTML="Ntakonti mufite";
+                }else {
+                    document.getElementById("result").innerHTML="NTUZWI";
+                }
+            }
+            </script>
+    </body>
+</html>

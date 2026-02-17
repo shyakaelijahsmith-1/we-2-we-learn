@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EAC</title>
+</head>
+<body>
+    <h1>DISCOVER EAST-AFRICAN COMMUNITY</h1>
+
+    <p>Select country:
+            <select id="country">
+    <option >RWANDA</option>
+    <option >DRC</option>
+    <option >SOUTH SUDAN</option>
+    <option >UGANDA</option>
+    <option >KENYA</option>
+    <option >TANZANIA</option>
+    <option >BURUNDI</option>
+    </select><br><br>
+    <button onclick="check()">CHECK</button><br><br>
+    <p>capital city: <input type=result id="result"></p>
+    <p >
+    </p>
+    <script>
+        function check(){
+         let country = document.getElementById("country").value;
+         let result = document.getElementById("result");
+         // Capitals for EAC countries
+         let capital = {
+            "rwanda": "KIGALI",
+            "drc": "KINSHASA",
+            "southsudan": "JUBA",
+            "uganda": "KAMPALA",
+            "kenya": "NAIROBI",
+            "tanzania": "DODOMA",
+            "burundi": "GITEGA",
+         };
+         //Display capital
+         result.value = capital[country];
+        }
+    </script>
+</body>
+</html>

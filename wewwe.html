@@ -1,0 +1,30 @@
+<!DOCTYPE html> 
+  <html lang="en">
+    <head>
+    <title>THE CLOCK</title>
+    <style>
+        body {
+            background-color:rgb(104, 236, 175);
+            font-size: 40px;
+            background-image: image(250,4,4);
+          
+        }
+        h1 {
+            color:rgb(12, 12, 12)
+        }
+        button {
+            padding: 10px 20px;
+            margin: 12px;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+    </style>
+        
+        <button><h1 id="time"> THE LOCAL TIME</h1></button>
+        <body> NOW AM UPDATED</body>
+</html>
+<script>
+            setInterval(() => {
+              time.innerText = new Date().toLocaleTimeString();
+            }, 1000);
+</script>

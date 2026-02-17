@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+
+</head>
+
+<body>
+    <h1>
+         SIMPLE CALCULATOR
+    </h1> 
+    <P>First Number
+        <input type="number" id="num1"><br/>
+         second number
+         <input type="number" id="num2"><br/> 
+          Operator
+           <button onclick="add()">+</button>
+           <button onclick="subtract()">-</button>
+           <button onclick="multiply()">*</button>
+           <button onclick="divide()">/</button><br/>
+    </P>
+    <p>Result: <span id="result">0</span></p><br/>
+<script>
+    function add() {
+  var a = Number(document.getElementById("num1").value);
+  var b = Number(document.getElementById("num2").value);
+  document.getElementById("result").innerText = a + b;
+}
+   function subtract() {
+  var a = Number(document.getElementById("num1").value);
+  var b = Number(document.getElementById("num2").value);
+  document.getElementById("result").innerText = a - b;
+}
+    function multiply() {
+  var a = Number(document.getElementById("num1").value);
+  var b = Number(document.getElementById("num2").value);
+  document.getElementById("result").innerText = a * b;
+}
+function divide() {
+  var a = Number(document.getElementById("num1").value);
+  var b = Number(document.getElementById("num2").value);
+  if (b === 0) {
+    document.getElementById("result").innerText = "Cannot divide by zero!";
+  } else {
+    document.getElementById("result").innerText = a / b;
+  }
+}
+</script>
+</body>
+</html>

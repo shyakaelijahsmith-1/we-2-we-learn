@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meet Site — Social</title>
+  <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+  <style>
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#7c3aed;
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; background:linear-gradient(180deg,var(--bg),#051225); color:#e6eef8;}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;background:linear-gradient(90deg, rgba(255,255,255,0.02), transparent);backdrop-filter: blur(6px);position:sticky;top:0;z-index:10}
+    .brand{display:flex;gap:12px;align-items:center;font-weight:700}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:800;color:white}
+    nav{display:flex;gap:12px;align-items:center}
+    .search{background:var(--glass);border:1px solid rgba(255,255,255,0.03);padding:8px 12px;border-radius:10px;display:flex;gap:8px;align-items:center}
+    .search input{background:transparent;border:0;outline:0;color:var(--muted);width:200px}
+
+    .layout{display:grid;grid-template-columns:260px 1fr 300px;gap:22px;padding:22px;max-width:1200px;margin:18px auto}
+
+    /* sidebar */
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:16px;border:1px solid rgba(255,255,255,0.03)}
+    .profile{display:flex;gap:12px;align-items:center}
+    .avatar{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,#3b82f6,#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700}
+    .muted{color:var(--muted);font-size:13px}
+    .btn{background:var(--accent);border:none;padding:8px 12px;border-radius:10px;color:white;cursor:pointer}
+
+    /* feed */
+    .composer{display:flex;gap:12px;align-items:flex-start}
+    .composer textarea{width:100%;min-height:70px;background:transparent;border:1px solid rgba(255,255,255,0.04);padding:12px;border-radius:10px;color:inherit;resize:vertical}
+    .post{margin-top:14px;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
+    .post .meta{display:flex;justify-content:space-between;align-items:center}
+    .post .content{margin-top:8px;white-space:pre-wrap}
+    .post .actions{display:flex;gap:12px;margin-top:10px}
+    .pill{padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.03);background:transparent;cursor:pointer}
+
+    /* right column */
+    .trending li{margin-bottom:10px}
+
+    footer{padding:22px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* responsive */
+    @media (max-width:1000px){.layout{grid-template-columns:1fr;max-width:900px}.layout > :nth-child(3){order:3}.layout > :nth-child(1){order:2}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">MS</div>
+      <div>
+        <div style="font-size:18px">Meet Site</div>
+        <div class="muted" style="font-size:12px">A tiny social space</div>
+      </div>
+    </div>
+    <nav>
+      <div class="search">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <input id="globalSearch" placeholder="Search posts or people..." />
+      </div>
+      <button class="btn" id="newPostBtn">New Post</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <!-- left sidebar -->
+    <aside class="card">
+      <div class="profile">
+        <div class="avatar" id="avatarText">U</div>
+        <div>
+          <div id="displayName">User</div>
+          <div class="muted" id="userHandle">@you</div>
+        </div>
+      </div>
+      <hr style="margin:12px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)" />
+      <div class="muted">Bio</div>
+      <div id="bioText" style="margin-top:8px">Welcome to Meet Site — where people meet and share.</div>
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button class="pill" id="editProfile">Edit Profile</button>
+        <button class="pill" id="clearFeed">Clear Posts</button>
+      </div>
+    </aside>
+
+    <!-- center feed -->
+    <section>
+      <div class="card">
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div class="avatar">U</div>
+          <div style="flex:1">
+            <div class="composer">
+              <textarea id="composer" placeholder="What's happening? (you can add #tags)"></textarea>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <button class="btn" id="postBtn">Post</button>
+                <button class="pill" id="attachImage">Attach Image</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="feed" aria-live="polite">
+        <!-- posts inserted here -->
+      </div>
+    </section>
+
+    <!-- right column -->
+    <aside>
+      <div class="card">
+        <h4 style="margin:0 0 8px 0">Trending</h4>
+        <ul class="trending" id="trendingList">
+          <!-- trending items -->
+        </ul>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h4 style="margin:0 0 8px 0">Suggestions</h4>
+        <div id="suggestions">
+          <!-- invite suggestions -->
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    Meet Site • Built for learning • Not for production
+  </footer>
+
+  <!-- modal area -->
+  <div id="modal" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.5);z-index:40">
+    <div style="width:90%;max-width:560px;background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)">
+      <h3 id="modalTitle">Edit Profile</h3>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <input id="nameInput" placeholder="Display name" />
+        <input id="handleInput" placeholder="Handle (without @)" />
+        <textarea id="bioInput" placeholder="Short bio"></textarea>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+          <button class="pill" id="closeModal">Cancel</button>
+          <button class="btn" id="saveProfile">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Simple Meet Site — client-only demo
+    const LS_KEY = 'meet_site_posts_v1';
+    const PROFILE_KEY = 'meet_site_profile_v1';
+
+    // helpers
+    const qs = (s)=>document.querySelector(s);
+
+    function timeAgo(ts){
+      const d = Date.now()-ts; const s = Math.floor(d/1000);
+      if(s<60) return s+ 's';
+      const m = Math.floor(s/60);
+      if(m<60) return m + 'm';
+      const h = Math.floor(m/60);
+      if(h<24) return h + 'h';
+      const days = Math.floor(h/24);
+      return days + 'd';
+    }
+
+    function loadProfile(){
+      const p = JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}');
+      return Object.assign({name:'User',handle:'you',bio:'Welcome to Meet Site'}, p);
+    }
+
+    function saveProfile(p){localStorage.setItem(PROFILE_KEY, JSON.stringify(p));}
+
+    function renderProfile(){
+      const p = loadProfile();
+      qs('#displayName').textContent = p.name;
+      qs('#userHandle').textContent = '@'+p.handle;
+      qs('#bioText').textContent = p.bio;
+      qs('#avatarText').textContent = (p.name || 'User').slice(0,1).toUpperCase();
+    }
+
+    // POSTS
+    function loadPosts(){
+      try{return JSON.parse(localStorage.getItem(LS_KEY)) || []}catch(e){return []}
+    }
+    function savePosts(list){localStorage.setItem(LS_KEY, JSON.stringify(list));}
+
+    // create sample posts if empty
+    if(!localStorage.getItem(LS_KEY)){
+      const sample = [
+        {id:cryptoRandom(),name:'Alex',handle:'alex99',text:'Hello from Meet Site! #firstpost',likes:2,comments:[],ts:Date.now()-1000*60*60},
+        {id:cryptoRandom(),name:'Sam',handle:'sammy',text:'Anyone wants to collab on a small project?',likes:1,comments:[{from:'Alex',text:'I am in!'}],ts:Date.now()-1000*60*10}
+      ];
+      savePosts(sample);
+    }
+
+    function cryptoRandom(){return 'p_'+Math.random().toString(36).slice(2,9)}
+
+    function renderTrending(){
+      const posts = loadPosts();
+      const tags = {};
+      posts.forEach(p => (p.text.match(/#\w+/g)||[]).forEach(t=>tags[t]=(tags[t]||0)+1));
+      const list = Object.keys(tags).sort((a,b)=>tags[b]-tags[a]).slice(0,5);
+      const ul = qs('#trendingList'); ul.innerHTML='';
+      list.forEach(t=>{const li=document.createElement('li'); li.textContent = `${t} · ${tags[t]} mentions`; ul.appendChild(li)});
+      if(list.length===0) ul.innerHTML='<li class="muted">No trending tags yet</li>';
+    }
+
+    function renderSuggestions(){
+      const wrap = qs('#suggestions'); wrap.innerHTML='';
+      ['Lina','Marco','Jess'].forEach(name=>{
+        const el = document.createElement('div'); el.style.display='flex'; el.style.justifyContent='space-between'; el.style.alignItems='center'; el.style.marginBottom='10px';
+        el.innerHTML = `<div><strong>${name}</strong><div class=\"muted\">2 mutual friends</div></div><button class=\"pill\">Follow</button>`;
+        wrap.appendChild(el);
+      })
+    }
+
+    function renderFeed(filter=''){
+      const feed = qs('#feed'); feed.innerHTML='';
+      let posts = loadPosts().slice().sort((a,b)=>b.ts-a.ts);
+      if(filter) posts = posts.filter(p=>p.text.toLowerCase().includes(filter.toLowerCase()) || p.name.toLowerCase().includes(filter.toLowerCase()) || ('@'+p.handle).includes(filter.toLowerCase()));
+      if(posts.length===0) {feed.innerHTML = '<div class="card muted">No posts yet — be the first!</div>'; return}
+      posts.forEach(p=>{
+        const el = document.createElement('article'); el.className='post card';
+        el.innerHTML = `
+          <div class="meta"><div><strong>${escapeHtml(p.name)}</strong> <span class="muted">@${escapeHtml(p.handle)} · ${timeAgo(p.ts)}</span></div><div class="muted">${p.likes} ❤</div></div>
+          <div class="content">${escapeHtml(p.text)}</div>
+          <div class="actions">
+            <button class="pill likeBtn" data-id="${p.id}">Like</button>
+            <button class="pill commentBtn" data-id="${p.id}">Comment</button>
+            <button class="pill shareBtn" data-id="${p.id}">Share</button>
+          </div>
+        `;
+        feed.appendChild(el);
+      })
+    }
+
+    function escapeHtml(str){return String(str).replace(/[&<>\"']/g, function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[m]});}
+
+    // events
+    qs('#postBtn').addEventListener('click', ()=>{
+      const text = qs('#composer').value.trim(); if(!text) return alert('Write something first');
+      const profile = loadProfile();
+      const posts = loadPosts();
+      posts.push({id:cryptoRandom(),name:profile.name,handle:profile.handle,text,likes:0,comments:[],ts:Date.now()});
+      savePosts(posts); qs('#composer').value=''; renderAll();
+    });
+
+    qs('#feed').addEventListener('click', (e)=>{
+      const like = e.target.closest('.likeBtn');
+      if(like){const id=like.dataset.id; const posts = loadPosts(); const p = posts.find(x=>x.id===id); if(p){p.likes=(p.likes||0)+1; savePosts(posts); renderAll();} return}
+      const comment = e.target.closest('.commentBtn'); if(comment){const id=comment.dataset.id; const txt = prompt('Add a comment'); if(txt){const posts=loadPosts(); const p=posts.find(x=>x.id===id); p.comments.push({from:loadProfile().name,text:txt}); savePosts(posts); renderAll()} }
+      const share = e.target.closest('.shareBtn'); if(share){alert('Pretend sharing to friends — feature demo only.');}
+    });
+
+    qs('#clearFeed').addEventListener('click', ()=>{if(confirm('Clear all posts?')){localStorage.removeItem(LS_KEY); renderAll();}});
+
+    // profile modal
+    qs('#editProfile').addEventListener('click', ()=>{
+      const p = loadProfile(); qs('#nameInput').value = p.name; qs('#handleInput').value = p.handle; qs('#bioInput').value = p.bio; qs('#modal').style.display='flex'; qs('#modalTitle').textContent='Edit Profile';
+    });
+    qs('#closeModal').addEventListener('click', ()=>qs('#modal').style.display='none');
+    qs('#saveProfile').addEventListener('click', ()=>{
+      const newP = {name:qs('#nameInput').value||'User', handle:qs('#handleInput').value||'you', bio:qs('#bioInput').value||'Welcome to Meet Site'}; saveProfile(newP); qs('#modal').style.display='none'; renderAll();
+    });
+
+    // search
+    qs('#globalSearch').addEventListener('input', (e)=>{renderFeed(e.target.value)});
+
+    qs('#newPostBtn').addEventListener('click', ()=>qs('#composer').focus());
+
+    // attach image: demo only
+    qs('#attachImage').addEventListener('click', ()=>alert('Image attachments are not supported in this demo.'));
+
+    function renderAll(){ renderProfile(); renderFeed(qs('#globalSearch').value); renderTrending(); renderSuggestions(); }
+
+    renderAll();
+  </script>
+</body>
+</html>

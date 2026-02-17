@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>
+        country:<input type="text" id="1">
+    </p>   
+    <button onclick="check()">check</button>
+    <p id="result">CAPITAL CITIES:....</p>
+    <script>
+        function check() {
+            const a=document.getElementById("1").value;
+            const b=document.getElementById("result");
+           switch(a){
+            case "rwanda":
+                b.innerHTML="Kigali"
+                break;
+           }
+           const c=document.getElementById("1").value;
+           const d=document.getElementById("result");
+           switch(c){
+            case "uganda":
+            d.innerHTML="Kampala"
+            break;
+           }
+           const e=document.getElementById("1").value;
+           const f=document.getElementById("result");
+           switch(e){
+            case "kenya":
+                f.innerHTML="Nairobi"
+                break;
+           }
+        }
+    </script>
+</body>
+</html>

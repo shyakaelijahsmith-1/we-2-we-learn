@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Change background color</title>
+</head>
+<style>
+    body{
+        text-align: center;
+        margin-top: 100px;
+        font-family: Arial, sans-serif;
+    }
+    button{
+        padding:10px 20px;
+        font-size: 16px; 
+    }
+</style>
+<body>
+ <h1>Click the button to change background color</h1>
+    <button onclick="changebackgroundcolor()">change color</button>
+    <script>
+        function changeBackgroundcolor(){
+            //Generate a random hax color
+            countrandomColor="#"+Math.floor(Math.random()+16777216).tostring(16);
+            document.body.style.background=randomColor;
+        }
+    </script>
+</body>
+</html>

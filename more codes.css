@@ -1,0 +1,297 @@
+body {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #fff;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+div {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: clamp(15px, 4vw, 30px);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    max-width: min(90vw, 600px);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+h1 {
+    text-align: center;
+    color: #00fff5;
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px rgba(0, 255, 245, 0.5);
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #00fff5;
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+select:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+select option {
+    background: #16213e;
+    color: #fff;
+}
+
+#sim, #compound {
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+
+p {
+    margin: 10px 0;
+    color: #fff;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px 40px 12px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #4d4dff;
+    color: #fff;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    outline: none;
+    border-color: #00fff5;
+    box-shadow: 0 0 15px rgba(0, 255, 245, 0.3);
+}
+.password-container {
+    position: relative;
+    width: 100%;
+}
+
+.password-container input[type="password"] {
+    padding-right: 40px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #00fff5;
+    cursor: pointer;
+    padding: 5px;
+    margin: 0;
+    width: auto;
+}
+
+.password-strength {
+    height: 5px;
+    margin-top: 5px;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+    background: #ff4757;
+}
+
+.password-strength.weak {
+    background: #ff4757;
+    width: 33%;
+}
+
+.password-strength.medium {
+    background: #ffa502;
+    width: 66%;
+}
+
+.password-strength.strong {
+    background: #2ed573;
+    width: 100%;
+}
+
+.password-requirements {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 8px;
+    padding-left: 15px;
+}
+
+.password-requirements li {
+    margin: 5px 0;
+}
+
+.password-requirements li.valid {
+    color: #2ed573;
+}
+
+.password-requirements li.invalid {
+    color: #ff4757;
+}
+
+
+input[type="password"]:valid {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%232ed573' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 20px;
+}
+
+input[type="password"]:invalid:not(:placeholder-shown) {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23ff4757' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'%3E%3C/circle%3E%3Cline x1='15' y1='9' x2='9' y2='15'%3E%3C/line%3E%3Cline x1='9' y1='9' x2='15' y2='15'%3E%3C/line%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 20px;
+    border-color: #ff4757;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin: 20px 0;
+    border-radius: 10px;
+    background: linear-gradient(45deg, #4d4dff, #00fff5);
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 255, 245, 0.3);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+textarea {
+    width: 100%;
+    height: 100px;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid #4d4dff;
+    color: #fff;
+    font-size: 16px;
+    resize: none;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #00fff5;
+    box-shadow: 0 0 15px rgba(0, 255, 245, 0.3);
+}
+
+#sim, #compound {
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+    
+    div {
+        margin: 10px;
+    }
+    
+    h1 {
+        font-size: clamp(1.5em, 5vw, 2.5em);
+        margin-bottom: 20px;
+    }
+    
+    select, 
+    input[type="text"],
+    input[type="password"],
+    button,
+    textarea {
+        font-size: clamp(14px, 3vw, 16px);
+        padding: clamp(8px, 2vw, 12px);
+    }
+
+    #sim, #compound {
+        margin-top: 15px;
+    }
+
+    textarea {
+        height: clamp(80px, 20vh, 100px);
+    }
+
+    .password-requirements {
+        font-size: clamp(10px, 2.5vw, 12px);
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    div {
+        border-radius: 15px;
+    }
+
+    p {
+        font-size: 14px;
+        margin: 8px 0;
+    }
+
+    button {
+        margin: 15px 0;
+        padding: 10px;
+    }
+
+    .password-toggle {
+        right: 8px;
+        padding: 3px;
+    }
+}
+
+
+* {
+    box-sizing: border-box;
+}
+
+
+p, label {
+    display: block;
+    margin-bottom: 0.5em;
+}
